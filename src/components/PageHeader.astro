@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  intro?: string;
+  eyebrow?: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+import { photos } from '../data/photos';
+
+const {
+  title,
+  intro,
+  eyebrow,
+  image = photos.hero,
+  imageAlt = 'Outdoor garden setting in natural light',
+} = Astro.props;
+---
+
+<header class="relative isolate overflow-hidden bg-deep-green">
+  <img
+    src={image}
+    alt={imageAlt}
+    class="absolute inset-0 h-full w-full object-cover"
+    width="1600"
+    height="900"
+    loading="eager"
+    decoding="async"
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-deep-green/85 via-deep-green/65 to-deep-green/30"></div>
+  <div class="container-site relative py-20 sm:py-24 lg:py-28">
+    <div class="max-w-2xl fade-in text-off-white">
+      {
+        eyebrow && (
+          <p class="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-sandstone">
+            {eyebrow}
+          </p>
+        )
+      }
+      <h1 class="text-4xl text-off-white sm:text-5xl lg:text-[3.4rem] text-balance">{title}</h1>
+      {intro && <p class="mt-5 max-w-xl text-lg leading-relaxed text-off-white/90">{intro}</p>}
+    </div>
+  </div>
+</header>

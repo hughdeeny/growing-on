@@ -1,0 +1,187 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'contact-page-form' } = Astro.props;
+
+const params = Astro.url.searchParams;
+const preselect = params.get('service') ?? '';
+---
+
+<form
+  class="space-y-5 rounded-2xl border border-sage/40 bg-white/70 p-6 shadow-[var(--shadow-soft)] sm:p-8"
+  data-contact-form
+  novalidate
+  method="post"
+  action="#"
+>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for={`${id}-name`} class="mb-1.5 block text-sm font-medium text-deep-green">Name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="name">Please enter your name.</p>
+    </div>
+    <div>
+      <label for={`${id}-email`} class="mb-1.5 block text-sm font-medium text-deep-green">Email</label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="email">Please enter a valid email.</p>
+    </div>
+    <div>
+      <label for={`${id}-phone`} class="mb-1.5 block text-sm font-medium text-deep-green">Phone</label>
+      <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="phone">Please enter a phone number.</p>
+    </div>
+    <div>
+      <label for={`${id}-suburb`} class="mb-1.5 block text-sm font-medium text-deep-green">Suburb</label>
+      <input id={`${id}-suburb`} name="suburb" type="text" autocomplete="address-level2" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5" />
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="suburb">Please enter your suburb.</p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={`${id}-service`} class="mb-1.5 block text-sm font-medium text-deep-green">Service type</label>
+      <select id={`${id}-service`} name="service" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5">
+        <option value="" disabled selected={!preselect}>Choose a pathway</option>
+        <option value="support" selected={preselect === 'support'}>Nature-Based Support Consultation</option>
+        <option value="horticulture" selected={preselect === 'horticulture'}>Horticultural Quote</option>
+        <option value="both" selected={preselect === 'both'}>Both Services</option>
+      </select>
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="service">Please select a service type.</p>
+    </div>
+
+    <div>
+      <label for={`${id}-for`} class="mb-1.5 block text-sm font-medium text-deep-green">Are you enquiring for yourself or someone else?</label>
+      <select id={`${id}-for`} name="enquiringFor" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5">
+        <option value="" disabled selected>Select</option>
+        <option value="myself">Myself</option>
+        <option value="someone-else">Someone else</option>
+      </select>
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="enquiringFor">Please let us know who this enquiry is for.</p>
+    </div>
+
+    <div>
+      <label for={`${id}-time`} class="mb-1.5 block text-sm font-medium text-deep-green">Best time to contact</label>
+      <input id={`${id}-time`} name="bestTime" type="text" placeholder="e.g. Weekday mornings" class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5" />
+    </div>
+
+    <fieldset class="sm:col-span-2">
+      <legend class="mb-2 text-sm font-medium text-deep-green">Preferred contact method</legend>
+      <div class="flex flex-wrap gap-4">
+        <label class="inline-flex items-center gap-2 text-sm">
+          <input type="radio" name="contactMethod" value="phone" required class="accent-eucalyptus" />
+          Phone
+        </label>
+        <label class="inline-flex items-center gap-2 text-sm">
+          <input type="radio" name="contactMethod" value="email" class="accent-eucalyptus" />
+          Email
+        </label>
+      </div>
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="contactMethod">Please choose a preferred contact method.</p>
+    </fieldset>
+
+    <div class="sm:col-span-2">
+      <label for={`${id}-message`} class="mb-1.5 block text-sm font-medium text-deep-green">Message</label>
+      <textarea id={`${id}-message`} name="message" rows="5" required class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5"></textarea>
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="message">Please include a short message.</p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for={`${id}-ndis`} class="mb-1.5 block text-sm font-medium text-deep-green">
+        Optional NDIS-related information
+      </label>
+      <textarea
+        id={`${id}-ndis`}
+        name="ndisInfo"
+        rows="3"
+        placeholder="Share only what you’re comfortable with. Please do not include sensitive medical details."
+        class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5"
+      ></textarea>
+      <p class="mt-1 text-xs text-charcoal/65">NDIS participants are welcome. We do not ask for sensitive medical information.</p>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="flex items-start gap-3 text-sm leading-relaxed">
+        <input type="checkbox" name="consent" required class="mt-1 accent-eucalyptus" />
+        <span>
+          I consent to Growing On contacting me about this enquiry. See our
+          <a href="/privacy" class="underline decoration-eucalyptus/50 underline-offset-2 hover:text-eucalyptus">Privacy Policy</a>.
+        </span>
+      </label>
+      <p class="mt-1 hidden text-sm text-red-700" data-error-for="consent">Please confirm consent to continue.</p>
+    </div>
+  </div>
+
+  <button type="submit" class="inline-flex items-center justify-center rounded-md bg-deep-green px-5 py-3 font-medium text-off-white transition hover:bg-eucalyptus disabled:opacity-70" data-submit>
+    Send Enquiry
+  </button>
+
+  <p class="hidden rounded-md border border-eucalyptus/30 bg-eucalyptus/10 px-4 py-3 text-sm text-deep-green" data-success role="status">
+    Thanks for reaching out. We’ll be in touch to arrange a free consultation or quote.
+  </p>
+  <p class="hidden rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" data-form-error role="alert">
+    Something went wrong. Please try again or call {site.phone}.
+  </p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const success = form.querySelector('[data-success]');
+      const formError = form.querySelector('[data-form-error]');
+      const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+      const required = ['name', 'email', 'phone', 'suburb', 'service', 'enquiringFor', 'message', 'contactMethod', 'consent'] as const;
+
+      success?.classList.add('hidden');
+      formError?.classList.add('hidden');
+      let valid = true;
+
+      required.forEach((field) => {
+        const error = form.querySelector(`[data-error-for="${field}"]`);
+        error?.classList.add('hidden');
+        if (field === 'contactMethod') {
+          if (!form.querySelector('input[name="contactMethod"]:checked')) {
+            error?.classList.remove('hidden');
+            valid = false;
+          }
+          return;
+        }
+        if (field === 'consent') {
+          const consent = form.querySelector<HTMLInputElement>('input[name="consent"]');
+          if (!consent?.checked) {
+            error?.classList.remove('hidden');
+            valid = false;
+          }
+          return;
+        }
+        const input = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+        if (!input || !input.checkValidity()) {
+          error?.classList.remove('hidden');
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+      }
+
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        form.reset();
+        success?.classList.remove('hidden');
+      } catch {
+        formError?.classList.remove('hidden');
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Send Enquiry';
+        }
+      }
+    });
+  }
+</script>

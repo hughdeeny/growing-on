@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import QualificationBadge from '../components/QualificationBadge.astro';
+import CTA from '../components/CTA.astro';
+import { photos } from '../data/photos';
+
+const qualifications = [
+  'Certificate III in Horticulture',
+  'Certificate III in Individual Support',
+  'Permaculture Design Certificate',
+  'Working With Children Check',
+  'NDIS Worker Screening',
+  'Police Check',
+  'First Aid and CPR',
+];
+
+const values = [
+  {
+    title: 'Nature',
+    text: 'Nature creates opportunities for wellbeing, curiosity, learning, connection and personal growth.',
+  },
+  {
+    title: 'Independence',
+    text: 'Independence is about developing confidence, practical skills and resilience with the right support beside you.',
+  },
+  {
+    title: 'Community',
+    text: 'Strong communities grow when people feel welcomed, included, valued and able to participate.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Growing On | Nature-Based Support & Horticulture Adelaide"
+  description="Meet Finn and Charlotte at Growing On—combining horticulture with person-centred, nature-based support so people, gardens and the environment can thrive together in Adelaide."
+>
+  <PageHeader
+    title="About Growing On"
+    intro="A horticultural business that grew into person-centred, nature-based support."
+    eyebrow="Our story"
+    image={photos.forest}
+    imageAlt="Sunlight filtering through a green forest canopy"
+  />
+
+  <section class="section-space">
+    <div class="container-site max-w-3xl">
+      <h2 class="text-3xl sm:text-4xl">The story</h2>
+      <div class="mt-5 space-y-4 text-lg leading-relaxed text-charcoal/85">
+        <p>
+          Growing On began as a horticultural business because Finn felt most at home outdoors. Over time, he realised clients often wanted more than completed gardening work—they wanted conversation, participation, learning and connection.
+        </p>
+        <p>
+          Finn completed a Certificate III in Individual Support, allowing Growing On to combine horticulture with genuine, person-centred support. The business became focused on participation rather than simply completing jobs.
+        </p>
+        <p class="font-display text-2xl leading-snug text-deep-green">
+          The common thread is growth. We want people, gardens and the environment to leave better than when we found them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-white/40">
+    <div class="container-site grid gap-10 lg:grid-cols-2">
+      <article class="rounded-2xl border border-sage/40 bg-off-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
+        <div class="group mb-6 overflow-hidden rounded-xl">
+          <img
+            src={photos.bushwalk}
+            alt="Outdoor bushland landscape representing Finn’s connection to nature"
+            class="gentle-zoom aspect-[16/10] w-full object-cover"
+            width="1000"
+            height="625"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <h2 class="text-3xl">Meet Finn</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-charcoal/85">
+          <p>
+            Finn feels most at home outdoors. Gardening, hiking, fishing, surfing, climbing and spending time around animals have shaped how he connects with people.
+          </p>
+          <p>
+            Growing On combines nature, practical work, independence and helping people build confidence through meaningful experiences. His approach is to work alongside people rather than simply doing things for them.
+          </p>
+        </div>
+        <h3 class="mt-6 font-display text-xl text-deep-green">Background</h3>
+        <ul class="mt-3 space-y-2 text-sm text-charcoal/85">
+          <li>Certificate III in Horticulture</li>
+          <li>Certificate III in Individual Support</li>
+          <li>Permaculture Design Certificate</li>
+          <li>Several years working independently as a horticultural contractor</li>
+          <li>Experience travelling throughout Australia with event operations teams</li>
+          <li>Reliability, adaptability, teamwork and respect</li>
+        </ul>
+      </article>
+
+      <article class="rounded-2xl border border-sage/40 bg-off-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
+        <div class="group mb-6 overflow-hidden rounded-xl">
+          <img
+            src={photos.hero}
+            alt="Garden greenery reflecting Charlotte’s interest in nature and wellbeing"
+            class="gentle-zoom aspect-[16/10] w-full object-cover"
+            width="1000"
+            height="625"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <h2 class="text-3xl">Meet Charlotte</h2>
+        <div class="mt-4 space-y-4 leading-relaxed text-charcoal/85">
+          <p>
+            Charlotte is passionate about supporting people to live fulfilling, independent and meaningful lives.
+          </p>
+          <p>
+            She has experience in Supported Independent Living homes, supporting people with daily living, personal care, community participation and confidence in everyday life.
+          </p>
+          <p>
+            Her approach is compassionate, patient, person-centred and focused on trust, independence, wellbeing and community connection.
+          </p>
+        </div>
+        <h3 class="mt-6 font-display text-xl text-deep-green">Background</h3>
+        <ul class="mt-3 space-y-2 text-sm text-charcoal/85">
+          <li>Certificate III in Individual Support</li>
+          <li>Approximately a year and a half of industry experience</li>
+          <li>Currently studying nursing</li>
+        </ul>
+        <h3 class="mt-6 font-display text-xl text-deep-green">Interests</h3>
+        <p class="mt-2 text-sm text-charcoal/85">
+          Yoga, hiking, gardening, herbalism, conservation, art and nature.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Qualifications and checks</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {qualifications.map((label) => <QualificationBadge label={label} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-space bg-sage/15">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Values</h2>
+      <p class="mt-3 max-w-2xl text-charcoal/80">
+        Three simple ideas guide how Growing On shows up for people and places.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          values.map((value) => (
+            <article class="relative overflow-hidden rounded-2xl border border-sage/40 bg-off-white p-6 shadow-[var(--shadow-soft)]">
+              <svg
+                class="pointer-events-none absolute -right-4 -top-4 h-24 w-24 text-eucalyptus/15"
+                viewBox="0 0 80 80"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <ellipse cx="40" cy="40" rx="18" ry="36" transform="rotate(-25 40 40)" />
+              </svg>
+              <h3 class="relative text-2xl">{value.title}</h3>
+              <p class="relative mt-3 leading-relaxed text-charcoal/80">{value.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site max-w-3xl text-center">
+      <p class="font-display text-2xl leading-snug text-deep-green sm:text-3xl text-balance">
+        We hope Growing On leaves a green thumbprint on the lives of the people we support and the environment around us.
+      </p>
+    </div>
+  </section>
+
+  <CTA
+    title="Start Growing With Us"
+    description="Whether you need nature-based support, garden help, or both—we’d like to hear from you."
+    primaryHref="/contact"
+    primaryLabel="Book a Free Consultation"
+    secondaryHref="/gallery"
+    secondaryLabel="View Gallery"
+  />
+</BaseLayout>

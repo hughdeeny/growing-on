@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Button from '../components/Button.astro';
+import { hortServices } from '../data/horticulture';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const benefits = [
+  'Local native plants',
+  'Habitat for birds and insects',
+  'Frog-friendly ponds',
+  'Pollinator-friendly planting',
+  'Reduced chemical use',
+  'Productive and sensory gardens',
+  'Low-maintenance planting choices',
+];
+
+const steps = [
+  'Tell us about your garden',
+  'Arrange a free consultation or quote',
+  'Agree on the priorities',
+  'Complete the work or work alongside you',
+  'Provide ongoing or seasonal support if needed',
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Horticultural Services',
+  provider: {
+    '@type': 'LocalBusiness',
+    name: site.name,
+    telephone: '+61 432 360 110',
+    email: site.email,
+  },
+  areaServed: 'Adelaide and surrounds',
+  description:
+    'Horticultural services in Adelaide including garden maintenance, native gardens, wildlife ponds, sensory gardens and productive food gardens. We do not use or encourage poison.',
+};
+---
+
+<BaseLayout
+  title="Horticultural Services Adelaide | Native Gardens & Wildlife Ponds | Growing On"
+  description="Thoughtful horticultural services in Adelaide: garden maintenance, native gardens, wildlife and sensory ponds, food gardens and biodiversity planting. Poison-free approach."
+  schema={serviceSchema}
+>
+  <PageHeader
+    title="Horticultural Services"
+    intro="Practical, thoughtful garden services designed around your space, your goals and the local environment."
+    eyebrow="Gardens for people and wildlife"
+    image={photos.gardenBeds}
+    imageAlt="Well-kept garden beds with healthy plants in soft natural light"
+  />
+
+  <section class="section-space">
+    <div class="container-site max-w-3xl">
+      <p class="text-lg leading-relaxed text-charcoal/85">
+        Each client’s vision comes first. Where suitable, Growing On naturally recommends low-maintenance native gardens that support birds, frogs, pollinators and local biodiversity.
+      </p>
+      <p class="mt-6 rounded-2xl border border-eucalyptus/40 bg-eucalyptus/10 px-5 py-4 text-lg font-medium text-deep-green">
+        We do not use or encourage the use of poison.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-space bg-white/40">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Our services</h2>
+      <p class="mt-3 max-w-2xl text-charcoal/80">
+        From everyday maintenance to wildlife ponds and sensory spaces, every service is shaped around your garden and how you want to use it.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          hortServices.map((service) => (
+            <ServiceCard
+              title={service.title}
+              description={service.description}
+              suits={service.suits}
+              image={service.image}
+              imageAlt={service.alt}
+              href="/contact?service=horticulture"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Gardens That Support Life</h2>
+        <p class="mt-4 text-lg leading-relaxed text-charcoal/85">
+          A garden can be more than something to look after—it can feed people, welcome wildlife and feel good to spend time in.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {
+            benefits.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-eucalyptus" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="group overflow-hidden rounded-2xl">
+        <img
+          src={photos.pond}
+          alt="Garden pond surrounded by rocks and greenery supporting wildlife"
+          class="gentle-zoom h-full min-h-[300px] w-full object-cover"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-sage/15">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">How we work</h2>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          steps.map((step, index) => (
+            <li class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)]">
+              <p class="font-display text-3xl text-eucalyptus">{index + 1}</p>
+              <p class="mt-2 text-sm leading-relaxed text-charcoal/85">{step}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-space bg-eucalyptus/10">
+    <div class="container-site text-center">
+      <h2 class="text-3xl sm:text-4xl">Let’s Help Your Garden Grow</h2>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Button href="/contact?service=horticulture">Request a Free Quote</Button>
+        <Button href={site.phoneHref} variant="secondary">Call {site.phone}</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

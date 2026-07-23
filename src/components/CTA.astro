@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+import Button from './Button.astro';
+
+const {
+  title,
+  description,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<section class="section-space bg-eucalyptus/10">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl sm:text-4xl text-balance">{title}</h2>
+      {description && <p class="mt-4 text-lg leading-relaxed text-charcoal/80">{description}</p>}
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <Button href={primaryHref}>{primaryLabel}</Button>
+        {
+          secondaryHref && secondaryLabel && (
+            <Button href={secondaryHref} variant="secondary">
+              {secondaryLabel}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

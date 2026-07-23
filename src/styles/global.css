@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-green: #34412d;
+  --color-eucalyptus: #58704a;
+  --color-sage: #a4ab94;
+  --color-sandstone: #d8c4a5;
+  --color-off-white: #f8f7f2;
+  --color-charcoal: #292d28;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 8px 30px rgb(41 45 40 / 0.08);
+  --shadow-hover: 0 12px 36px rgb(41 45 40 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-off-white font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-deep-green tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-eucalyptus;
+  }
+
+  ::selection {
+    @apply bg-sandstone/70 text-deep-green;
+  }
+}
+
+@layer utilities {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .fade-in {
+    animation: fade-in 0.7s ease-out both;
+  }
+
+  .gentle-zoom {
+    transition: transform 1.2s ease;
+  }
+
+  .group:hover .gentle-zoom {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in,
+  .gentle-zoom,
+  .group:hover .gentle-zoom {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

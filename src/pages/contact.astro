@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactPageForm from '../components/ContactPageForm.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  url: `${site.url}/contact`,
+  telephone: '+61 432 360 110',
+  email: site.email,
+  areaServed: site.serviceArea,
+};
+---
+
+<BaseLayout
+  title="Contact Growing On | Free Consultation Adelaide"
+  description="Contact Growing On for nature-based support consultations or horticultural quotes in Adelaide and surrounds. Call 0432 360 110 or email hello@growingon.com.au."
+  schema={localBusinessSchema}
+>
+  <PageHeader
+    title="Contact Growing On"
+    intro="Choose the pathway that fits, tell us a little about what you need, and we’ll arrange a free consultation or quote."
+    eyebrow="We’re here to help"
+    image={photos.nursery}
+    imageAlt="Garden tools and plants ready for outdoor work"
+  />
+
+  <section class="section-space">
+    <div class="container-site">
+      <div class="grid gap-4 md:grid-cols-3">
+        <a href="/contact?service=support#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
+          <h2 class="text-xl">Nature-Based Support Consultation</h2>
+          <p class="mt-2 text-sm text-charcoal/75">Talk through interests, goals and the kind of outdoor support that may suit.</p>
+        </a>
+        <a href="/contact?service=horticulture#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
+          <h2 class="text-xl">Horticultural Quote</h2>
+          <p class="mt-2 text-sm text-charcoal/75">Request a free quote for maintenance, planting, ponds or garden planning.</p>
+        </a>
+        <a href="/contact?service=both#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
+          <h2 class="text-xl">Both Services</h2>
+          <p class="mt-2 text-sm text-charcoal/75">Combine practical gardening with person-centred, nature-based support.</p>
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <div id="enquiry-form">
+          <h2 class="mb-6 text-3xl">Send an enquiry</h2>
+          <ContactPageForm />
+        </div>
+
+        <aside class="h-fit rounded-2xl border border-sage/40 bg-deep-green p-6 text-off-white shadow-[var(--shadow-soft)] sm:p-8 lg:sticky lg:top-28">
+          <h2 class="font-display text-2xl text-sandstone">Contact details</h2>
+          <ul class="mt-6 space-y-5 text-sm">
+            <li>
+              <p class="text-off-white/70">Phone</p>
+              <a class="text-lg hover:text-sandstone" href={site.phoneHref}>{site.phone}</a>
+            </li>
+            <li>
+              <p class="text-off-white/70">Email</p>
+              <a class="text-lg hover:text-sandstone" href={site.emailHref}>{site.email}</a>
+            </li>
+            <li>
+              <p class="text-off-white/70">Service area</p>
+              <p class="text-lg">{site.serviceArea}</p>
+            </li>
+            <li>
+              <p class="text-off-white/70">ABN</p>
+              <p class="text-lg">{site.abn}</p>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

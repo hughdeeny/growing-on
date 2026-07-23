@@ -1,11 +1,125 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  telephone: '+61 432 360 110',
+  email: site.email,
+  image: new URL(site.logo, site.url).toString(),
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Adelaide and surrounds',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Adelaide',
+    addressRegion: 'SA',
+    addressCountry: 'AU',
+  },
+  sameAs: [],
+};
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Growing On | Nature-Based Support & Horticultural Services Adelaide"
+  description="Growing On provides person-centred nature-based support and professional horticultural services throughout Adelaide and surrounding areas."
+  schema={localBusinessSchema}
+>
+  <!-- Hero: full-bleed outdoor photograph -->
+  <section class="relative isolate min-h-[88vh] overflow-hidden bg-deep-green">
+    <img
+      src={photos.hero}
+      alt="Soft outdoor blossom and garden foliage in natural light"
+      class="absolute inset-0 h-full w-full object-cover"
+      width="2000"
+      height="1333"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-deep-green/78 via-deep-green/50 to-deep-green/20"></div>
+
+    <div class="container-site relative flex min-h-[88vh] items-end pb-16 pt-28 sm:items-center sm:pb-20">
+      <div class="max-w-xl fade-in text-off-white">
+        <img
+          src={site.logo}
+          alt="Growing On – Nature-based support & services"
+          class="mb-8 h-20 w-auto rounded-sm bg-off-white/95 p-2 shadow-[var(--shadow-soft)] sm:h-24"
+          width="240"
+          height="120"
+          decoding="async"
+        />
+        <p class="text-sm font-medium uppercase tracking-[0.18em] text-sandstone">
+          Supporting Growth Through Nature
+        </p>
+        <h1 class="mt-3 text-4xl text-off-white sm:text-5xl lg:text-[3.5rem] text-balance">
+          Nature-Based Services & Support
+        </h1>
+        <p class="mt-5 max-w-lg text-lg leading-relaxed text-off-white/90">
+          Growing On combines professional horticultural services with nature-based support to help people, gardens and the environment thrive together.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="/nature-based-support" class="!bg-off-white !text-deep-green hover:!bg-sandstone">
+            Explore Nature-Based Support
+          </Button>
+          <Button href="/horticultural-services" variant="secondary" class="!border-off-white/50 !text-off-white hover:!bg-off-white/10">
+            Explore Horticultural Services
+          </Button>
+        </div>
+        <p class="mt-6 text-sm text-sandstone/95">Serving Adelaide and surrounding areas</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-2">
+      <div class="group overflow-hidden rounded-2xl">
+        <img
+          src={photos.planting}
+          alt="Hands carefully planting seedlings into fresh garden soil"
+          class="gentle-zoom aspect-[4/3] w-full object-cover"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Growing Together</h2>
+        <div class="mt-5 space-y-4 text-lg leading-relaxed text-charcoal/85">
+          <p>
+            At Growing On, we believe nature can build confidence, encourage independence and create meaningful opportunities for connection. We combine practical horticultural knowledge with genuine, person-centred support.
+          </p>
+          <p>
+            Whether we are maintaining a garden, growing food, exploring the outdoors or learning a new practical skill, the focus is always on creating enjoyable and purposeful experiences.
+          </p>
+          <p>
+            We work alongside people—not simply for them—so that every garden, person and environment has the opportunity to grow.
+          </p>
+        </div>
+        <div class="mt-8">
+          <Button href="/about">Learn More About Growing On</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-sage/15" id="contact">
+    <div class="container-site">
+      <div class="mx-auto mb-10 max-w-2xl text-center">
+        <h2 class="text-3xl sm:text-4xl">Start a Conversation</h2>
+        <p class="mt-4 text-lg text-charcoal/80">
+          Tell us what you’re looking for and we’ll get back to you to arrange a free consultation or quote.
+        </p>
+      </div>
+      <ContactForm id="home-enquiry" />
+    </div>
+  </section>
+</BaseLayout>

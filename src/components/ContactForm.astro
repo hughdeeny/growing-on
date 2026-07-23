@@ -1,0 +1,221 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  id?: string;
+  defaultService?: 'support' | 'horticulture' | 'both' | '';
+}
+
+const { id = 'enquiry', defaultService = '' } = Astro.props;
+---
+
+<div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]" id={id}>
+  <form
+    class="space-y-5 rounded-2xl border border-sage/40 bg-white/70 p-6 shadow-[var(--shadow-soft)] sm:p-8"
+    data-enquiry-form
+    novalidate
+    method="post"
+    action="#"
+  >
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <label for={`${id}-name`} class="mb-1.5 block text-sm font-medium text-deep-green">Full name</label>
+        <input
+          id={`${id}-name`}
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5 text-charcoal transition focus:border-eucalyptus"
+        />
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="name">Please enter your full name.</p>
+      </div>
+
+      <div>
+        <label for={`${id}-email`} class="mb-1.5 block text-sm font-medium text-deep-green">Email</label>
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5 text-charcoal transition focus:border-eucalyptus"
+        />
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="email">Please enter a valid email address.</p>
+      </div>
+
+      <div>
+        <label for={`${id}-phone`} class="mb-1.5 block text-sm font-medium text-deep-green">Phone</label>
+        <input
+          id={`${id}-phone`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          required
+          class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5 text-charcoal transition focus:border-eucalyptus"
+        />
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="phone">Please enter a phone number.</p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={`${id}-service`} class="mb-1.5 block text-sm font-medium text-deep-green">What can we help you with?</label>
+        <select
+          id={`${id}-service`}
+          name="service"
+          required
+          class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5 text-charcoal transition focus:border-eucalyptus"
+        >
+          <option value="" disabled selected={defaultService === ''}>Select an option</option>
+          <option value="support" selected={defaultService === 'support'}>Nature-Based Support</option>
+          <option value="horticulture" selected={defaultService === 'horticulture'}>Horticultural Services</option>
+          <option value="both" selected={defaultService === 'both'}>Both</option>
+        </select>
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="service">Please choose what you need help with.</p>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={`${id}-message`} class="mb-1.5 block text-sm font-medium text-deep-green">Message</label>
+        <textarea
+          id={`${id}-message`}
+          name="message"
+          rows="5"
+          required
+          class="w-full rounded-md border border-sage/50 bg-off-white px-3 py-2.5 text-charcoal transition focus:border-eucalyptus"
+        ></textarea>
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="message">Please share a short message.</p>
+      </div>
+
+      <fieldset class="sm:col-span-2">
+        <legend class="mb-2 text-sm font-medium text-deep-green">Preferred contact method</legend>
+        <div class="flex flex-wrap gap-4">
+          <label class="inline-flex items-center gap-2 text-sm">
+            <input type="radio" name="contactMethod" value="phone" required class="accent-eucalyptus" />
+            Phone
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm">
+            <input type="radio" name="contactMethod" value="email" class="accent-eucalyptus" />
+            Email
+          </label>
+        </div>
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="contactMethod">Please choose a preferred contact method.</p>
+      </fieldset>
+
+      <div class="sm:col-span-2">
+        <label class="flex items-start gap-3 text-sm leading-relaxed">
+          <input type="checkbox" name="consent" required class="mt-1 accent-eucalyptus" />
+          <span>
+            I consent to Growing On contacting me about this enquiry. See our
+            <a href="/privacy" class="underline decoration-eucalyptus/50 underline-offset-2 hover:text-eucalyptus">Privacy Policy</a>.
+          </span>
+        </label>
+        <p class="mt-1 hidden text-sm text-red-700" data-error-for="consent">Please confirm consent to continue.</p>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="inline-flex w-full items-center justify-center rounded-md bg-deep-green px-5 py-3 font-medium text-off-white transition hover:bg-eucalyptus disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+      data-submit
+    >
+      Send Enquiry
+    </button>
+
+    <p class="hidden rounded-md border border-eucalyptus/30 bg-eucalyptus/10 px-4 py-3 text-sm text-deep-green" data-success role="status">
+      Thanks for getting in touch. We’ll reply soon to arrange a free consultation or quote.
+    </p>
+    <p class="hidden rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" data-form-error role="alert">
+      Something went wrong. Please try again or call us on {site.phone}.
+    </p>
+  </form>
+
+  <aside class="rounded-2xl border border-sage/40 bg-deep-green p-6 text-off-white shadow-[var(--shadow-soft)] sm:p-8">
+    <h3 class="font-display text-2xl text-sandstone">Get in touch</h3>
+    <ul class="mt-6 space-y-4 text-sm leading-relaxed">
+      <li>
+        <p class="text-off-white/70">Mobile</p>
+        <a href={site.phoneHref} class="text-lg hover:text-sandstone">{site.phone}</a>
+      </li>
+      <li>
+        <p class="text-off-white/70">Email</p>
+        <a href={site.emailHref} class="text-lg hover:text-sandstone">{site.email}</a>
+      </li>
+      <li>
+        <p class="text-off-white/70">Service area</p>
+        <p class="text-lg">{site.serviceArea}</p>
+      </li>
+      <li>
+        <p class="text-off-white/70">ABN</p>
+        <p class="text-lg">{site.abn}</p>
+      </li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+  // Ready for Formspree, CRM or webhook: set form.action and method="post".
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]');
+
+  forms.forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const success = form.querySelector('[data-success]');
+      const formError = form.querySelector('[data-form-error]');
+      const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+      const fields = ['name', 'email', 'phone', 'service', 'message', 'contactMethod', 'consent'] as const;
+
+      success?.classList.add('hidden');
+      formError?.classList.add('hidden');
+
+      let valid = true;
+
+      fields.forEach((field) => {
+        const error = form.querySelector(`[data-error-for="${field}"]`);
+        error?.classList.add('hidden');
+
+        if (field === 'contactMethod') {
+          const checked = form.querySelector<HTMLInputElement>('input[name="contactMethod"]:checked');
+          if (!checked) {
+            error?.classList.remove('hidden');
+            valid = false;
+          }
+          return;
+        }
+
+        if (field === 'consent') {
+          const consent = form.querySelector<HTMLInputElement>('input[name="consent"]');
+          if (!consent?.checked) {
+            error?.classList.remove('hidden');
+            valid = false;
+          }
+          return;
+        }
+
+        const input = form.elements.namedItem(field) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+        if (!input || !input.checkValidity()) {
+          error?.classList.remove('hidden');
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      submit && (submit.disabled = true);
+      submit && (submit.textContent = 'Sending…');
+
+      try {
+        // Placeholder success path — swap for fetch(form.action, { method: 'POST', body: new FormData(form) })
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        form.reset();
+        success?.classList.remove('hidden');
+      } catch {
+        formError?.classList.remove('hidden');
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Send Enquiry';
+        }
+      }
+    });
+  });
+</script>

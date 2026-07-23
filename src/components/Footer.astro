@@ -1,0 +1,66 @@
+---
+import { site, navLinks } from '../data/site';
+---
+
+<footer class="border-t border-sage/40 bg-deep-green text-off-white">
+  <div class="container-site section-space !py-14">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <img
+          src={site.logo}
+          alt="Growing On – Nature-based support & services"
+          class="h-16 w-auto rounded-sm bg-off-white p-2"
+          width="224"
+          height="112"
+          loading="lazy"
+          decoding="async"
+        />
+        <p class="mt-4 text-sm leading-relaxed text-off-white/85">
+          Nature-based support and horticultural services helping people, gardens and the environment thrive together.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-sandstone">Explore</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-off-white/85 transition hover:text-sandstone">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-sandstone">Contact</h2>
+        <ul class="mt-4 space-y-2 text-sm text-off-white/85">
+          <li>
+            <a href={site.phoneHref} class="hover:text-sandstone">{site.phone}</a>
+          </li>
+          <li>
+            <a href={site.emailHref} class="hover:text-sandstone">{site.email}</a>
+          </li>
+          <li>{site.serviceArea}</li>
+          <li>ABN {site.abn}</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-xl text-sandstone">Legal</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>
+            <a href="/privacy" class="text-off-white/85 hover:text-sandstone">Privacy Policy</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-off-white/15 pt-6 text-sm text-off-white/70">
+      <p>&copy; {new Date().getFullYear()} Growing On. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

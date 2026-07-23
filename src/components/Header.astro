@@ -1,0 +1,103 @@
+---
+import { site, navLinks } from '../data/site';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+  const normalised = href.replace(/\/$/, '') || '/';
+  return pathname === normalised;
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-sage/30 bg-off-white/95 backdrop-blur-md">
+  <div class="container-site flex items-center justify-between gap-4 py-3">
+    <a href="/" class="shrink-0 rounded-sm focus-visible:outline-offset-4" aria-label="Growing On home">
+      <img
+        src={site.logo}
+        alt="Growing On – Nature-based support & services"
+        class="h-12 w-auto sm:h-14"
+        width="224"
+        height="112"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-1 xl:flex" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'rounded-md px-2.5 py-2 text-sm transition',
+              isActive(link.href)
+                ? 'bg-sage/25 font-semibold text-deep-green'
+                : 'text-charcoal/80 hover:bg-sage/15 hover:text-deep-green',
+            ]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/contact"
+        class="hidden rounded-md bg-deep-green px-4 py-2.5 text-sm font-medium text-off-white transition hover:bg-eucalyptus sm:inline-flex"
+      >
+        Book a Free Consultation
+      </a>
+
+      <button
+        type="button"
+        class="inline-flex items-center justify-center rounded-md border border-sage/50 p-2.5 text-deep-green xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only">Open menu</span>
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-sage/30 bg-off-white xl:hidden" data-menu-panel>
+    <nav class="container-site flex flex-col gap-1 py-4" aria-label="Mobile">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'rounded-md px-3 py-3 text-base',
+              isActive(link.href)
+                ? 'bg-sage/25 font-semibold text-deep-green'
+                : 'text-charcoal hover:bg-sage/15',
+            ]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contact"
+        class="mt-2 rounded-md bg-deep-green px-3 py-3 text-center font-medium text-off-white"
+      >
+        Book a Free Consultation
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = panel?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>

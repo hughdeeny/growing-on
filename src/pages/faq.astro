@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import CTA from '../components/CTA.astro';
+import { faqs } from '../data/faq';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ | Nature-Based Support & Horticulture Adelaide | Growing On"
+  description={`Common questions about Growing On’s nature-based support and horticultural services in ${site.serviceArea}, including NDIS participants, quotes and garden care.`}
+  schema={faqSchema}
+>
+  <PageHeader
+    title="Frequently Asked Questions"
+    intro="Straightforward answers about support, gardening services and how Growing On works."
+    eyebrow="Helpful information"
+    image={photos.seedling}
+    imageAlt="Hands planting a young plant into garden soil"
+  />
+
+  <section class="section-space">
+    <div class="container-site max-w-3xl">
+      <FAQAccordion items={faqs} />
+    </div>
+  </section>
+
+  <CTA
+    title="Still have a question?"
+    description="We’re happy to talk through what you’re looking for and how we may be able to help."
+    primaryHref="/contact"
+    primaryLabel="Contact Growing On"
+    secondaryHref={site.phoneHref}
+    secondaryLabel={`Call ${site.phone}`}
+  />
+</BaseLayout>

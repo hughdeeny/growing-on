@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<li class="flex items-start gap-3 rounded-xl border border-sage/35 bg-white/50 px-4 py-3 shadow-[var(--shadow-soft)]">
+  <span class="mt-1 inline-flex h-2.5 w-2.5 shrink-0 rounded-full bg-eucalyptus" aria-hidden="true"></span>
+  <span class="text-sm leading-snug text-charcoal sm:text-base">{label}</span>
+</li>

@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import QualificationBadge from '../components/QualificationBadge.astro';
+import CTA from '../components/CTA.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const activities = [
+  'Gardening and landscaping together',
+  'Bushwalking',
+  'Fishing',
+  'Environmental learning',
+  'Community participation',
+  'Visiting community gardens and nurseries',
+  'Wildlife observation',
+  'Practical outdoor skills',
+  'Pet care assistance',
+  'Growing food',
+  'Nature-based creative activities',
+  'Exploring individual outdoor interests',
+];
+
+const whoSuits = [
+  'NDIS participants',
+  'People wanting to build confidence outdoors',
+  'People developing practical living skills',
+  'People seeking more community participation',
+  'People interested in gardening, animals, conservation or outdoor activities',
+  'Families seeking genuine, tailored support',
+];
+
+const trust = [
+  'Certificate III in Individual Support',
+  'Certificate III in Horticulture',
+  'NDIS Worker Screening',
+  'Working With Children Check',
+  'Police Check',
+  'First Aid and CPR',
+  'Person-centred approach',
+  'Practical horticultural experience',
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Nature-Based Support',
+  provider: {
+    '@type': 'LocalBusiness',
+    name: site.name,
+    telephone: '+61 432 360 110',
+    email: site.email,
+  },
+  areaServed: 'Adelaide and surrounds',
+  description:
+    'Person-centred nature-based support in Adelaide using outdoor experiences to build confidence, independence and community participation. NDIS participants welcome.',
+};
+---
+
+<BaseLayout
+  title="Nature-Based Support Adelaide | Growing On"
+  description="Person-centred nature-based support and gardening support in Adelaide. Outdoor experiences that build confidence, independence and connection with nature. NDIS participants welcome."
+  schema={serviceSchema}
+>
+  <PageHeader
+    title="Nature-Based Support"
+    intro="Meaningful outdoor experiences tailored to each person’s interests, strengths and goals."
+    eyebrow="Person-centred outdoor support"
+    image={photos.bushwalk}
+    imageAlt="Sunlit bush track inviting outdoor exploration and connection with nature"
+  />
+
+  <section class="section-space">
+    <div class="container-site max-w-3xl">
+      <p class="text-lg leading-relaxed text-charcoal/85">
+        Support at Growing On is centred around the individual. Nature becomes the setting for building confidence, independence, practical skills, wellbeing and community participation—always at a pace that feels right.
+      </p>
+      <blockquote class="mt-8 rounded-2xl border-l-4 border-eucalyptus bg-sage/15 px-6 py-5 font-display text-2xl leading-snug text-deep-green sm:text-3xl">
+        We work alongside people rather than simply doing everything for them. Success is measured by confidence, participation and independence.
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="section-space bg-white/40">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Support activities</h2>
+      <p class="mt-3 max-w-2xl text-charcoal/80">
+        Activities are chosen with each person, based on what they enjoy and what they want to grow toward.
+      </p>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          activities.map((item) => (
+            <li class="rounded-xl border border-sage/35 bg-off-white px-4 py-3 text-charcoal/90">
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-3xl sm:text-4xl">Person-centred approach</h2>
+        <ul class="mt-6 space-y-4 text-lg leading-relaxed text-charcoal/85">
+          <li>Every person has different goals, interests and strengths.</li>
+          <li>Activities are adjusted to the individual.</li>
+          <li>Support should feel enjoyable, purposeful and respectful.</li>
+          <li>Family members and existing support networks can be involved where appropriate.</li>
+          <li>Growing On welcomes NDIS participants and private clients.</li>
+        </ul>
+      </div>
+      <div class="group overflow-hidden rounded-2xl">
+        <img
+          src={photos.hero}
+          alt="Shared outdoor gardening activity among leafy plants"
+          class="gentle-zoom h-full min-h-[280px] w-full object-cover"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-space bg-sage/15">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Who this may suit</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          whoSuits.map((item) => (
+            <li class="flex gap-3 rounded-xl border border-sage/35 bg-white/50 px-4 py-3">
+              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-eucalyptus" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container-site">
+      <h2 class="text-3xl sm:text-4xl">Why choose Growing On</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {trust.map((label) => <QualificationBadge label={label} />)}
+      </ul>
+      <div class="mt-8">
+        <Button href="/about" variant="secondary">Meet the team</Button>
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title="Ready to Grow Through Nature?"
+    description="Tell us about the person, their interests and the kind of support they are looking for."
+    primaryHref="/contact?service=support"
+    primaryLabel="Book a Free Consultation"
+    secondaryHref="/contact"
+    secondaryLabel="Contact Growing On"
+  />
+</BaseLayout>
