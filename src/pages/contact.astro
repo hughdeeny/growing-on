@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ContactPageForm from '../components/ContactPageForm.astro';
+import ContactDetails from '../components/ContactDetails.astro';
+import Button from '../components/Button.astro';
 import { site } from '../data/site';
 import { photos } from '../data/photos';
 
@@ -14,6 +15,21 @@ const localBusinessSchema = {
   email: site.email,
   areaServed: site.serviceArea,
 };
+
+const pathways = [
+  {
+    title: 'Nature-Based Support Consultation',
+    text: 'Talk through interests, goals and the kind of outdoor support that may suit.',
+  },
+  {
+    title: 'Horticultural Quote',
+    text: 'Ask about maintenance, planting, ponds or garden planning.',
+  },
+  {
+    title: 'Both Services',
+    text: 'Combine practical gardening with person-centred, nature-based support.',
+  },
+];
 ---
 
 <BaseLayout
@@ -23,7 +39,7 @@ const localBusinessSchema = {
 >
   <PageHeader
     title="Contact Growing On"
-    intro="Choose the pathway that fits, tell us a little about what you need, and we’ll arrange a free consultation or quote."
+    intro="Choose the pathway that fits, then call or email us and we’ll arrange a free consultation or quote."
     eyebrow="We’re here to help"
     image={photos.nursery}
     imageAlt="Garden tools and plants ready for outdoor work"
@@ -32,25 +48,21 @@ const localBusinessSchema = {
   <section class="section-space">
     <div class="container-site">
       <div class="grid gap-4 md:grid-cols-3">
-        <a href="/contact?service=support#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
-          <h2 class="text-xl">Nature-Based Support Consultation</h2>
-          <p class="mt-2 text-sm text-charcoal/75">Talk through interests, goals and the kind of outdoor support that may suit.</p>
-        </a>
-        <a href="/contact?service=horticulture#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
-          <h2 class="text-xl">Horticultural Quote</h2>
-          <p class="mt-2 text-sm text-charcoal/75">Request a free quote for maintenance, planting, ponds or garden planning.</p>
-        </a>
-        <a href="/contact?service=both#enquiry-form" class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)] transition hover:border-eucalyptus hover:shadow-[var(--shadow-hover)]">
-          <h2 class="text-xl">Both Services</h2>
-          <p class="mt-2 text-sm text-charcoal/75">Combine practical gardening with person-centred, nature-based support.</p>
-        </a>
+        {
+          pathways.map((item) => (
+            <div class="rounded-2xl border border-sage/40 bg-white/60 p-5 shadow-[var(--shadow-soft)]">
+              <h2 class="text-xl">{item.title}</h2>
+              <p class="mt-2 text-sm text-charcoal/75">{item.text}</p>
+            </div>
+          ))
+        }
       </div>
 
       <div class="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-        <div id="enquiry-form">
-          <h2 class="mb-6 text-3xl">Send an enquiry</h2>
-          <ContactPageForm />
-        </div>
+        <ContactDetails
+          heading="Call or email to enquire"
+          intro="Please get in touch by phone or email. Tell us a little about what you’re looking for and we’ll reply to arrange a free consultation or quote."
+        />
 
         <aside class="h-fit rounded-2xl border border-sage/40 bg-deep-green p-6 text-off-white shadow-[var(--shadow-soft)] sm:p-8 lg:sticky lg:top-28">
           <h2 class="font-display text-2xl text-sandstone">Contact details</h2>
@@ -72,6 +84,14 @@ const localBusinessSchema = {
               <p class="text-lg">{site.abn}</p>
             </li>
           </ul>
+          <div class="mt-8 flex flex-col gap-3">
+            <Button href={site.phoneHref} class="!bg-off-white !text-deep-green hover:!bg-sandstone">
+              Call {site.phone}
+            </Button>
+            <Button href={site.emailHref} variant="secondary" class="!border-off-white/40 !text-off-white hover:!bg-off-white/10">
+              Email {site.email}
+            </Button>
+          </div>
         </aside>
       </div>
     </div>

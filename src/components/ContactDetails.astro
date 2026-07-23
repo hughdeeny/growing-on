@@ -1,0 +1,48 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  class?: string;
+}
+
+const {
+  heading = 'Get in touch',
+  intro = 'For enquiries, a free consultation or a quote, please call or email us.',
+  class: className = '',
+} = Astro.props;
+---
+
+<div class:list={['rounded-2xl border border-sage/40 bg-white/70 p-6 shadow-[var(--shadow-soft)] sm:p-8', className]}>
+  <h3 class="font-display text-2xl text-deep-green sm:text-3xl">{heading}</h3>
+  <p class="mt-3 text-lg leading-relaxed text-charcoal/80">{intro}</p>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <a
+      href={site.phoneHref}
+      class="rounded-xl border border-sage/40 bg-off-white px-5 py-4 transition hover:border-eucalyptus hover:shadow-[var(--shadow-soft)]"
+    >
+      <p class="text-sm text-eucalyptus">Mobile</p>
+      <p class="mt-1 font-display text-2xl text-deep-green">{site.phone}</p>
+    </a>
+    <a
+      href={site.emailHref}
+      class="rounded-xl border border-sage/40 bg-off-white px-5 py-4 transition hover:border-eucalyptus hover:shadow-[var(--shadow-soft)]"
+    >
+      <p class="text-sm text-eucalyptus">Email</p>
+      <p class="mt-1 break-all font-display text-xl text-deep-green sm:text-2xl">{site.email}</p>
+    </a>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <Button href={site.phoneHref}>Call {site.phone}</Button>
+    <Button href={site.emailHref} variant="secondary">Email Growing On</Button>
+  </div>
+
+  <ul class="mt-8 space-y-2 text-sm text-charcoal/75">
+    <li>Service area: {site.serviceArea}</li>
+    <li>ABN: {site.abn}</li>
+  </ul>
+</div>

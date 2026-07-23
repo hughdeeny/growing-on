@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
-import ContactForm from '../components/ContactForm.astro';
+import ContactDetails from '../components/ContactDetails.astro';
 import { site } from '../data/site';
 import { photos } from '../data/photos';
 
@@ -116,10 +116,15 @@ const localBusinessSchema = {
       <div class="mx-auto mb-10 max-w-2xl text-center">
         <h2 class="text-3xl sm:text-4xl">Start a Conversation</h2>
         <p class="mt-4 text-lg text-charcoal/80">
-          Tell us what you’re looking for and we’ll get back to you to arrange a free consultation or quote.
+          Tell us what you’re looking for by phone or email and we’ll arrange a free consultation or quote.
         </p>
       </div>
-      <ContactForm id="home-enquiry" />
+      <div class="mx-auto max-w-3xl">
+        <ContactDetails
+          heading="Call or email Growing On"
+          intro="We’re happy to talk through nature-based support, horticultural services, or both."
+        />
+      </div>
     </div>
   </section>
 </BaseLayout>
